@@ -34,7 +34,6 @@ HAVING SUM(OrderQty) >= 2000 AND SUM(LineTotal) > 20000;
 
 
 /* 4. Az értékesítési vezető szeretné áttekinteni az egyes értékesítők éves teljesítményét.
-
 Jelenítsd meg értékesítőnként:
 - Az értékesítő azonosítóját (SalesPersonID).
 - A 2011-es, 2012-es, 2013-as és 2014-es eladások összértékét, évenként külön oszlopban.
@@ -54,7 +53,6 @@ GROUP BY SalesPersonID;
 
 /*5. feladat – Termékek rendelési gyakorisága
 Az értékesítési vezető szeretné áttekinteni, hogy az egyes termékeket milyen gyakran rendelték meg.
-
 Jelenítsd meg termékenként:
 - A termék azonosítóját.
 - Hány különböző rendelésben szerepelt a termék.
@@ -67,7 +65,6 @@ GROUP BY ProductID
 ORDER BY OrderCount DESC;
 
 /*6. Az értékesítési vezető napi bontásban szeretné áttekinteni a rendelések számát és az összbevételt.
-
 A lekérdezés a napi eredmények mellett külön sorokban jelenítse meg a havi és éves részösszegeket, valamint a teljes időszak végösszegét is.*/
 
 SELECT YEAR(OrderDate) AS Year,
@@ -81,9 +78,7 @@ WITH ROLLUP;
 
 
 /*7. A beszerzési vezető szeretné látni, hogy termékosztályonként hány termék található a kínálatban.
-
 A termékosztályonkénti darabszámok mellett jelenjen meg egy külön sorban az összes termék száma is.
-
 A termékosztállyal nem rendelkező termékeket ne vedd figyelembe.*/
 
 SELECT Class, COUNT(ProductNumber) AS ProductCount
@@ -96,7 +91,6 @@ WITH ROLLUP;
 - Amerikai egyesült államokbeli vásárlók (US) – United States.
 - Minden egyéb vásárló – Other.
 Jelenítsd meg a két csoport nevét és a hozzájuk tartozó vásárlók számát.
-
 Az eredmény két sorból álljon.*/
 
 SELECT COUNT(CustomerID) AS Customers,
